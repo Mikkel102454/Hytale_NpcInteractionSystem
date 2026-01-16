@@ -1,0 +1,19 @@
+{
+  "Group": "com.example",
+  "Name": "NpcInteractionSystem",
+  "Version": "1.0.0",
+  "Description": "An npc interaction system for Hytale",
+  "Main": "org.example.Main",
+  "Authors": [
+    {
+      "Name": "Mikkel"
+    }
+  ],
+  "Website": "https://github.com/vulpeslab/hytale-example-plugin",
+  "ServerVersion": ">=0.0.1",
+  "Dependencies": {},
+  "OptionalDependencies": {},
+  "LoadBefore": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true
+}
