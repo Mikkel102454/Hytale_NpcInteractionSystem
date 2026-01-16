@@ -20,4 +20,8 @@ public class VoiceLine {
     public Choice[] getResponses() {
         return responses;
     }
+
+    public String getName() {
+        return name;
+    }
 }

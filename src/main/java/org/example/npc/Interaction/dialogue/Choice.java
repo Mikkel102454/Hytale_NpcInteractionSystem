@@ -20,4 +20,20 @@ public class Choice {
         this.next = next;
         this.parameter1 = parameter1;
     }
+
+    public Type getType() {
+        return type;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public String getNext() {
+        return next;
+    }
+
+    public String getParameter1() {
+        return parameter1;
+    }
 }

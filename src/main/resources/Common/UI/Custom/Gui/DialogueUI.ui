@@ -1,15 +1,47 @@
+$C = "../Common.ui";
+
+$C = "../Common.ui";
+
 Group {
   LayoutMode: Center;
 
-  Group #MyPanel {
-    Background: #000000;
-    Anchor: (Left: 20, Top: 20, Width: 400, Height: 400);
-    Padding: (Horizontal: 20, Vertical: 10);
-    LayoutMode: Left;
+  Group {
+    Background: #1e1e1e;
+    Anchor: (Width: 700, Height: 420);
+    Padding: (Full: 20);
+    LayoutMode: Top;
 
+    // Dialogue text
     Label #Dialogue {
-      Style: (FontSize: 32, Alignment: Center);
-      Text: "Dialogue";
+      Anchor: (Width: 660);
+      Style: (
+        FontSize: 30,
+        Alignment: Center,
+        TextColor: #e6e6e6
+      );
+      Text: "This is where the dialogue text goes. It can be a bit longer and feel more like an actual conversation.";
+    }
+
+    // Options container
+    Group {
+      Anchor: (Top: 30, Width: 660);
+      LayoutMode: Top;
+
+      $C.@TextButton #Option1 {
+        @Text = "Option 1: Ask about the situation";
+      }
+
+      $C.@TextButton #Option2 {
+        @Text = "Option 2: Say nothing";
+      }
+
+      $C.@TextButton #Option3 {
+        @Text = "Option 3: Threaten the NPC";
+      }
+
+      $C.@TextButton #Option4 {
+        @Text = "Option 4: Leave";
+      }
     }
   }
 }
