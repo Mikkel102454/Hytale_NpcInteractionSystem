@@ -1,10 +1,12 @@
 package org.example.npc.Interaction.dialogue;
 
+import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.example.npc.NPCManager;
 
 public class DialogueInstance {
-    PlayerRef playerRef;
+    Ref<EntityStore> playerRef;
     Dialogue dialogue;
     VoiceLine currentVoiceLine;
     int currentVoiceLineEntryIndex;
@@ -22,7 +24,7 @@ public class DialogueInstance {
         ERROR
     }
 
-    public DialogueInstance(PlayerRef playerRef, Dialogue dialogue) {
+    public DialogueInstance(Ref<EntityStore> playerRef, Dialogue dialogue) {
         this.playerRef = playerRef;
         startDialogue(dialogue);
     }
@@ -75,7 +77,6 @@ public class DialogueInstance {
         this.choicesShown = false;
         this.currentVoiceLineEntryIndex = 0;
         this.ended = false;
-
         String startVoiceLineId = dialogue.getStartVoiceLineId();
         for (VoiceLine voiceLine : dialogue.getLines()){
             if(voiceLine.getName().equals(startVoiceLineId)){
@@ -86,7 +87,7 @@ public class DialogueInstance {
         return DialogState.UNKNOWN_DIALOGUE;
     }
 
-    public PlayerRef getPlayerRef() {
+    public Ref<EntityStore> getPlayerRef() {
         return playerRef;
     }
 

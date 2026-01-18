@@ -37,15 +37,12 @@ public class Dialogue {
     }
 
 
-    public void startDialogue(Player player){
+    public void startDialogue(Player player, DialogueInstance dialogueInstance){
         //Open dialogue ui
-        player.getWorld().execute(() -> {
-            player.getPageManager().openCustomPage(player.getReference(), player.getReference().getStore(), new DialogueGui(player.getPlayerRef(), CustomPageLifetime.CantClose));
-        });
+        DialogueGui dialogueGui = new DialogueGui(player.getPlayerRef(), CustomPageLifetime.CantClose);
 
-        //TODO START DIALOG HERE
-        // open ui and type in first line (always needs to be at least 1 npc line)
-        // management get thrown over to DialogueManager
+        dialogueGui.updateDialogue(dialogueInstance.getCurrentVoiceLine().lines[0]);
+        player.getPageManager().openCustomPage(player.getReference(), player.getReference().getStore(), dialogueGui);
 
         player.sendMessage(Message.translation("Started dialogue"));
     }
