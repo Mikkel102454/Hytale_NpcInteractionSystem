@@ -1,0 +1,55 @@
+site_name: Npc Interaction System
+
+nav:
+  - Home: index.md
+  - Features: features.md
+  - Documentation:
+    - System Overview: documentation/overview.md
+    - Integration: documentation/integration.md
+    - Npc System: 
+      - Overview: documentation/npc/index.md
+      - Namespace: documentation/npc/namespaces.md
+      - Dialogue: documentation/npc/dialogue.md
+      - Conditions: documentation/npc/conditions.md
+    - Dialogue System: 
+      - Overview: documentation/dialogue/index.md
+      - Nodes: documentation/dialogue/nodes.md
+      - Choices: documentation/dialogue/choices.md
+    - Quest System: 
+      - Overview: documentation/quests/index.md
+      - Phases: documentation/quests/phases.md
+      - Objectives: documentation/quests/objectives.md
+      - Rewards: documentation/quests/rewards.md
+    - Extending the System:
+      - Overview: documentation/extending/index.md
+      - Objectives: documentation/extending/objectives.md
+      - Rewards: documentation/extending/rewards.md
+      - Conditions: documentation/extending/conditions.md
+  - Contribution: contribute.md
+  - Insiders:
+    - Changelog: insiders/changelog.md
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+
+    - scheme: slate
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.expand
+    - search.suggest
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+
+repo_url: https://github.com/Mikkel102454/Hytale_NpcInteractionSystem
