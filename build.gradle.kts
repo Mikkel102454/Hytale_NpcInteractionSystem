@@ -22,6 +22,7 @@ dependencies {
     // Add Hytale Server as compileOnly dependency (not bundled in final JAR)
     compileOnly(files("HytaleServer.jar"))
     compileOnly(files("SimpleClaims-1.0.10.jar"))
+    compileOnly(files("SimpleServerAnnouncements-1.0.0.jar"))
 }
 
 tasks.jar {

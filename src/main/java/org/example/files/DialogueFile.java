@@ -19,7 +19,7 @@ import java.util.Map;
 
 public class DialogueFile {
 
-    public static Dialogue[] getDialogues(String path) {
+    public static Dialogue[] getAllDialogues(String path) {
         List<Dialogue> dialogueList = new ArrayList<>();
 
         if (path == null) {
@@ -40,7 +40,7 @@ public class DialogueFile {
         for (File file : files) {
             if (file.isDirectory()) {
                 dialogueList.addAll(
-                        Arrays.asList(getDialogues(file.getAbsolutePath()))
+                        Arrays.asList(getAllDialogues(file.getAbsolutePath()))
                 );
                 continue;
             }

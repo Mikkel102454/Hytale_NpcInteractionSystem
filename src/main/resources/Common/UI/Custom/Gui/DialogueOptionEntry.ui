@@ -1,5 +1,13 @@
-$C = "../Common.ui";
+Button {
+    Padding: (Full: 6);
+    Style: (
+        Hovered: (
+            Background: #000000(0.2),
+        )
+    );
 
-$C.@TextButton #Option {
-    @Text = "";
+    Label #Text {
+        Style: (RenderBold: true);
+        FlexWeight: 1;
+    }
 }

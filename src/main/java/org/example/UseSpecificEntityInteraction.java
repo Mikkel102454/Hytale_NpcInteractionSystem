@@ -37,14 +37,9 @@ public class UseSpecificEntityInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        Npc npc = NPCManager.getNpc(targetRef);
+        NPCManager.NpcLookupResult npc = NPCManager.getNpc(targetRef);
         if(npc == null) return;
 
-
-        Player player = (Player) commandBuffer.getComponent(playerRef, Player.getComponentType());
-        npc.interact(player);
-
-        player.sendMessage(Message.raw("You interacted with the target!"));
-
+        npc.npc().interact(playerRef, npc.uuid());
     }
 }

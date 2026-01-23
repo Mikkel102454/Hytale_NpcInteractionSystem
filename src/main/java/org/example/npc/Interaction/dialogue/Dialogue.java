@@ -1,6 +1,7 @@
 package org.example.npc.Interaction.dialogue;
 
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
@@ -9,8 +10,8 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.example.ui.DialogueGui;
 
 public class Dialogue {
-    String dialogId;
-    String dialogPrefixId;
+    String id;
+    String PrefixId;
     VoiceLine[] lines;
 
     public enum DisplayType {
@@ -27,9 +28,9 @@ public class Dialogue {
 
     String startVoiceLineId;
 
-    public Dialogue(String dialogId, String dialogPrefixId, VoiceLine[] lines, DisplayType displayType, NotificationType notificationType, String startVoiceLineId){
-        this.dialogId = dialogId;
-        this.dialogPrefixId = dialogPrefixId;
+    public Dialogue(String id, String PrefixId, VoiceLine[] lines, DisplayType displayType, NotificationType notificationType, String startVoiceLineId){
+        this.id = id;
+        this.PrefixId = PrefixId;
         this.lines = lines;
         this.displayType = displayType;
         this.notificationType = notificationType;
@@ -37,12 +38,19 @@ public class Dialogue {
     }
 
 
-    public void startDialogue(Player player, DialogueInstance dialogueInstance){
+    public void startDialogue(Ref<EntityStore> playerRef, DialogueInstance dialogueInstance){
+        Store<EntityStore> store = playerRef.getStore();
+
+        Player player = store.getComponent(playerRef, Player.getComponentType());
+        PlayerRef playerReference = store.getComponent(playerRef, PlayerRef.getComponentType());
+
+        assert playerReference != null && player != null;
+
         //Open dialogue ui
-        DialogueGui dialogueGui = new DialogueGui(player.getPlayerRef(), CustomPageLifetime.CantClose);
+        DialogueGui dialogueGui = new DialogueGui(playerReference, CustomPageLifetime.CantClose);
 
         dialogueGui.updateDialogue(dialogueInstance.getCurrentVoiceLine().lines[0]);
-        player.getPageManager().openCustomPage(player.getReference(), player.getReference().getStore(), dialogueGui);
+        player.getPageManager().openCustomPage(playerRef, store, dialogueGui);
 
         player.sendMessage(Message.translation("Started dialogue"));
     }
@@ -59,12 +67,12 @@ public class Dialogue {
 
     }
 
-    public String getDialogId() {
-        return dialogId;
+    public String getId() {
+        return id;
     }
 
-    public String getDialogPrefixId() {
-        return dialogPrefixId;
+    public String getPrefixId() {
+        return PrefixId;
     }
 
     public NotificationType getNotificationType() {

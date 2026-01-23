@@ -1,24 +1,22 @@
 package org.example.npc.Interaction.dialogue;
 
-import java.util.Map;
-
 public class VoiceLine {
     String name;
     String[] lines;
-    Choice[] responses;
+    Choice[] choices;
 
-    public VoiceLine(String name, String[] lines, Choice[] responses){
+    public VoiceLine(String name, String[] lines, Choice[] choices){
         this.name = name;
         this.lines = lines;
-        this.responses = responses;
+        this.choices = choices;
     }
 
     public String[] getLines() {
         return lines;
     }
 
-    public Choice[] getResponses() {
-        return responses;
+    public Choice[] getChoices() {
+        return choices;
     }
 
     public String getName() {

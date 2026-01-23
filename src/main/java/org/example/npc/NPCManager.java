@@ -5,7 +5,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.example.Main;
 import org.example.files.DialogueFile;
 import org.example.files.NpcFile;
+import org.example.files.QuestFile;
 import org.example.npc.Interaction.dialogue.Dialogue;
+import org.example.npc.Interaction.quest.core.quest.QuestDefinition;
 import org.example.util.FileUtils;
 
 import java.util.ArrayList;
@@ -14,12 +16,15 @@ import java.util.List;
 import java.util.Map;
 
 public class NPCManager {
-    static Map<Npc, List<Ref<EntityStore>>> npcList = new HashMap<>();
+    static Map<Npc, Map<Ref<EntityStore>, String>> npcList = new HashMap<>();
 
     static Dialogue[] dialogues;
     static Npc[] npcs;
+    static QuestDefinition[] questDefinitions;
 
-    public static boolean addNpc(Ref<EntityStore> entityRef, String namespace) {
+    public record NpcLookupResult(Npc npc, String uuid) {}
+
+    public static boolean addNpc(Ref<EntityStore> entityRef, String namespace, String uuid) {
         Npc npc = getNpcFromNamespace(namespace);
         if (npc == null){
             Main.LOGGER.atWarning().log("Could not find npc namespace: " + namespace);
@@ -33,20 +38,22 @@ public class NPCManager {
         }
 
         npcList
-                .computeIfAbsent(npc, k -> new ArrayList<>())
-                .add(entityRef);
+                .computeIfAbsent(npc, k -> new HashMap<>())
+                .put(entityRef, uuid);
 
         return true;
     }
 
-    public static Npc getNpc(Ref<EntityStore> entityRef) {
-        for (Map.Entry<Npc, List<Ref<EntityStore>>> entry : npcList.entrySet()) {
-            if (entry.getValue().contains(entityRef)) {
-                return entry.getKey();
+    public static NpcLookupResult getNpc(Ref<EntityStore> entityRef) {
+        for (Map.Entry<Npc, Map<Ref<EntityStore>, String>> entry : npcList.entrySet()) {
+            String uuid = entry.getValue().get(entityRef);
+            if (uuid != null) {
+                return new NpcLookupResult(entry.getKey(), uuid);
             }
         }
         return null;
     }
+
 
     public static void LoadAllConfiguration(){
         FileUtils.ensureMainDirectory();
@@ -55,13 +62,14 @@ public class NPCManager {
         FileUtils.ensureDirectory(FileUtils.QUEST_DIRECTORY_PATH);
 
         npcs = NpcFile.getAllNpc(null);
-        dialogues = DialogueFile.getDialogues(null);
+        dialogues = DialogueFile.getAllDialogues(null);
+        questDefinitions = QuestFile.getAllQuests(null);
     }
 
     public static Dialogue[] getAllNamespaceDialogue(String namespace){
         List<Dialogue> dialogueList = new ArrayList<>();
         for (Dialogue dialogue : dialogues){
-            if(dialogue.getDialogPrefixId().equals(namespace)) dialogueList.add(dialogue);
+            if(dialogue.getPrefixId().equals(namespace)) dialogueList.add(dialogue);
         }
         return dialogueList.toArray(new Dialogue[0]);
     }
@@ -78,14 +86,33 @@ public class NPCManager {
 
         if(ids.length > 1){
             for(Dialogue dialogue : dialogues){
-                if(dialogue.getDialogId().equals(ids[1]) && dialogue.getDialogPrefixId().equals(ids[0])) return dialogue;
+                if(dialogue.getId().equals(ids[1]) && dialogue.getPrefixId().equals(ids[0])) return dialogue;
             }
         }
 
         Main.LOGGER.atWarning().log("Tried to get unknown dialogue: " + id);
         Main.LOGGER.atWarning().log("-- All available dialogues --");
         for(Dialogue dialogue : dialogues){
-            Main.LOGGER.atWarning().log(dialogue.getDialogPrefixId() + ":" + dialogue.getDialogId());
+            Main.LOGGER.atWarning().log(dialogue.getPrefixId() + ":" + dialogue.getId());
+
+        }
+
+        return null;
+    }
+
+    public static QuestDefinition getQuestFromId(String id){
+        String[] ids = id.split(":");
+
+        if(ids.length > 1){
+            for(QuestDefinition questDefinition : questDefinitions){
+                if(questDefinition.getId().equals(ids[1]) && questDefinition.getPrefixId().equals(ids[0])) return questDefinition;
+            }
+        }
+
+        Main.LOGGER.atWarning().log("Tried to get unknown quest: " + id);
+        Main.LOGGER.atWarning().log("-- All available dialogues --");
+        for(QuestDefinition questDefinition : questDefinitions){
+            Main.LOGGER.atWarning().log(questDefinition.getPrefixId() + ":" + questDefinition.getId());
 
         }
 

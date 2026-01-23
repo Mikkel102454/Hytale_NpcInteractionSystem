@@ -1,11 +1,20 @@
 package org.example.files;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.example.Main;
 import org.example.npc.Interaction.NpcDialogue;
 import org.example.npc.Interaction.dialogue.Dialogue;
+import org.example.npc.Interaction.dialogue.core.condition.Condition;
+import org.example.npc.Interaction.dialogue.core.condition.ConditionDefinition;
+import org.example.npc.Interaction.dialogue.core.condition.types.AllCondition;
+import org.example.npc.Interaction.dialogue.core.condition.types.AnyCondition;
+import org.example.npc.Interaction.dialogue.core.condition.types.NotCondition;
+import org.example.npc.Interaction.dialogue.registry.ConditionTypeRegistry;
+import org.example.npc.Interaction.quest.core.reward.RewardDefinition;
+import org.example.npc.Interaction.quest.registry.RewardTypeRegistry;
 import org.example.npc.Npc;
 import org.example.util.FileUtils;
 
@@ -56,7 +65,7 @@ public class NpcFile {
                 Npc npc = new Npc(
                         jsonObject.get("name").getAsString(),
                         jsonObject.get("id").getAsString(),
-                        getNpcDialogue(jsonObject.getAsJsonObject("dialogues"))
+                        getNpcDialogue(jsonObject.get("dialogues").getAsJsonArray())
                 );
 
                 npcList.add(npc);
@@ -71,25 +80,95 @@ public class NpcFile {
         return npcList.toArray(new Npc[0]);
     }
 
-    static NpcDialogue[] getNpcDialogue(JsonObject dialogueObject) {
+    static NpcDialogue[] getNpcDialogue(JsonArray dialogueArray) {
         List<NpcDialogue> npcDialogueList = new ArrayList<>();
 
-        if (dialogueObject == null) {
+        if (dialogueArray == null) {
             return new NpcDialogue[0];
         }
 
-        for (Map.Entry<String, JsonElement> entry : dialogueObject.entrySet()) {
-            JsonObject obj = entry.getValue().getAsJsonObject();
+        for (JsonElement element : dialogueArray) {
+            JsonObject obj = element.getAsJsonObject();
 
-            if (!obj.has("name")) {
-                continue;
-            }
+            String start = obj.get("start").getAsString();
+            int priority = obj.get("priority").getAsInt();
+            Condition condition = obj.has("conditions") ?
+                parseConditions(obj.get("conditions").getAsJsonObject()) :
+                new Condition(new Condition[0], new ConditionDefinition[0]);
 
             npcDialogueList.add(
-                    new NpcDialogue(obj.get("name").getAsString())
+                new NpcDialogue(
+                    start,
+                    priority,
+                    condition
+                )
             );
         }
 
         return npcDialogueList.toArray(new NpcDialogue[0]);
     }
+
+    static Condition parseConditions(JsonObject jsonObject) {
+        if (jsonObject == null) return null;
+
+        for (Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
+            String key = entry.getKey();
+
+            if (entry.getValue().isJsonArray() &&
+                    (key.equals("all") || key.equals("any") || key.equals("not"))) {
+
+                return parseConditionGroup(key, entry.getValue().getAsJsonArray());
+            }
+        }
+
+        return null;
+    }
+
+
+    static Condition parseConditionGroup(String type, JsonArray jsonArray) {
+        if (jsonArray == null) return null;
+
+        List<Condition> conditions = new ArrayList<>();
+        List<ConditionDefinition> conditionDefinitions = new ArrayList<>();
+
+        for (JsonElement element : jsonArray) {
+            if (!element.isJsonObject()) continue;
+
+            JsonObject json = element.getAsJsonObject();
+
+            if (json.has("all") || json.has("any") || json.has("not")) {
+                for (String key : List.of("all", "any", "not")) {
+                    if (json.has(key)) {
+                        conditions.add(
+                                parseConditionGroup(key, json.getAsJsonArray(key))
+                        );
+                    }
+                }
+                continue;
+            }
+
+            String conditionType = json.get("type").getAsString();
+            ConditionDefinition definition =
+                    ConditionTypeRegistry.parseDefinition(conditionType, json);
+
+            conditionDefinitions.add(definition);
+        }
+
+        return switch (type) {
+            case "all" -> new AllCondition(
+                    conditions.toArray(new Condition[0]),
+                    conditionDefinitions.toArray(new ConditionDefinition[0])
+            );
+            case "any" -> new AnyCondition(
+                    conditions.toArray(new Condition[0]),
+                    conditionDefinitions.toArray(new ConditionDefinition[0])
+            );
+            case "not" -> new NotCondition(
+                    conditions.toArray(new Condition[0]),
+                    conditionDefinitions.toArray(new ConditionDefinition[0])
+            );
+            default -> null;
+        };
+    }
+
 }

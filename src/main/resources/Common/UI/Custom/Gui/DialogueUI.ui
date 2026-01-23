@@ -26,7 +26,7 @@ Group #Dialogue{
 
     // Options container
     Group #Options{
-
+      LayoutMode: Top;
     }
   }
 }

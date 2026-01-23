@@ -12,6 +12,7 @@ public class FileUtils {
     public static String NPC_DIRECTORY_PATH;
     public static String DIALOGUE_DIRECTORY_PATH;
     public static String QUEST_DIRECTORY_PATH;
+    public static String DATA_DIRECTORY_PATH;
 
     public static void ensureDirectory(String path) {
         File file = new File(path);
@@ -26,6 +27,7 @@ public class FileUtils {
     }
 
     public static File ensureFile(String path, String defaultContent) {
+        ensureDirectory(path);
         File file = new File(path);
         if (!file.exists()) {
             try {
@@ -42,10 +44,12 @@ public class FileUtils {
     }
 
     static {
-        MAIN_PATH = Constants.UNIVERSE_PATH.resolve("../mods/Npc_Interaction_System").toAbsolutePath().toString();
-        NPC_DIRECTORY_PATH = MAIN_PATH + File.separator + "Npc";
-        DIALOGUE_DIRECTORY_PATH = MAIN_PATH + File.separator + "Dialogues";
-        QUEST_DIRECTORY_PATH = MAIN_PATH + File.separator + "Quests";
+        Path path = Constants.UNIVERSE_PATH.resolve("../mods/Npc_Interaction_System").toAbsolutePath();
+        MAIN_PATH = path.toString();
+        NPC_DIRECTORY_PATH = path.resolve("Npc").toString();
+        DIALOGUE_DIRECTORY_PATH = path.resolve("Dialogues").toString();
+        QUEST_DIRECTORY_PATH = path.resolve("Quests").toString();
+        DATA_DIRECTORY_PATH = path.resolve("data").toString();
 
         Main.LOGGER.atSevere().log(NPC_DIRECTORY_PATH);
     }

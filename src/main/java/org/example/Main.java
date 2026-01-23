@@ -28,8 +28,14 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Roo
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import org.example.events.core.EventLoader;
+import org.example.npc.Interaction.dialogue.loading.DialogueLoader;
+import org.example.npc.Interaction.quest.QuestManager;
+import org.example.npc.Interaction.quest.core.quest.QuestQueue;
+import org.example.npc.Interaction.quest.loading.QuestLoader;
 import org.example.npc.NPCManager;
 
 import javax.annotation.Nonnull;
@@ -77,14 +83,24 @@ public class Main extends JavaPlugin {
 
         getCommandRegistry().registerCommand(new ExampleCommand());
 
+        this.getEntityStoreRegistry().registerSystem(new QuestQueue());
+        DialogueLoader.setup();
+        QuestLoader.setup();
+        EventLoader.loadEvents(this);
         NPCManager.LoadAllConfiguration();
+
+        QuestManager.loadQuests();
+        // Load Events
         getLogger().at(Level.INFO).log("NPCInteractionExample loaded!");
     }
-
     @Override
     protected void start() {
     }
 
+    @Override
+    protected void shutdown() {
+        QuestManager.saveAllQuests();
+    }
 
     // Main /example command collection
     class ExampleCommand extends AbstractCommandCollection {
@@ -94,17 +110,20 @@ public class Main extends JavaPlugin {
 
             // Add subcommands
             this.addSubCommand(new SpawnCommand());
+            this.addSubCommand(new PrintCommand());
         }
 
         class SpawnCommand extends AbstractPlayerCommand {
 
             private final RequiredArg<String> npcType;
             private final RequiredArg<String> npcNamespace;
+            private final RequiredArg<String> npcUuid;
 
             SpawnCommand() {
                 super("spawn", "commands.npcInteractionSystem.spawn.desc");
                 this.npcType = this.withRequiredArg("npcType", "commands.npcInteractionSystem.spawn.arg.npcType", ArgTypes.STRING);
                 this.npcNamespace = this.withRequiredArg("npcNamespace", "commands.npcInteractionSystem.spawn.arg.npcNamespace", ArgTypes.STRING);
+                this.npcUuid = this.withRequiredArg("npcUuid", "commands.npcInteractionSystem.spawn.arg.npcUuid", ArgTypes.STRING);
             }
 
             @Override
@@ -160,12 +179,27 @@ public class Main extends JavaPlugin {
 
 
 
-                    if(!NPCManager.addNpc(entityRef, npcNamespace.get(context))){
+                    if(!NPCManager.addNpc(entityRef, npcNamespace.get(context), npcUuid.get(context))){
                         player.sendMessage(Message.translation("commands.error.npcInteractionSystem.spawn.unkownNamespace"));
                     }
 
                     player.sendMessage(Message.raw("Entity spawned!").color(Color.GREEN));
                 });
+            }
+        }
+
+        class PrintCommand extends AbstractPlayerCommand {
+
+            PrintCommand() {
+                super("tick", "commands.npcInteractionSystem.print.desc");
+            }
+
+            @Override
+            protected void execute(@Nonnull CommandContext context,
+                                   @Nonnull Store<EntityStore> store,
+                                   @Nonnull Ref<EntityStore> ref,
+                                   @Nonnull PlayerRef playerRef,
+                                   @Nonnull World world) {
             }
         }
     }

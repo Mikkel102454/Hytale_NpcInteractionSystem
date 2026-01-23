@@ -56,20 +56,13 @@ public class DialogueGui extends InteractiveCustomUIPage<DialogueGui.BindingData
 
         uiCommandBuilder.clear("#Options");
 
-        uiCommandBuilder.appendInline(
-                "#Options",
-                "Group { LayoutMode: Top; Anchor: (Top: 30, Width: 660); }"
-        );
-
         for (int i = 0; i < choices.length; i++) {
+            String selector = "#Options[" + i + "]";
             uiCommandBuilder.append(
                     "#Options",
                     "Gui/DialogueOptionEntry.ui"
             );
-            //uiCommandBuilder.set(
-            //        "#Options[" + i + "].@Text",
-            //        Message.translation(choices[i].getText())
-            //);
+            uiCommandBuilder.set(selector + " #Text.Text", choices[i].getText());
 
             uiEventBuilder.addEventBinding(
                     CustomUIEventBindingType.Activating,

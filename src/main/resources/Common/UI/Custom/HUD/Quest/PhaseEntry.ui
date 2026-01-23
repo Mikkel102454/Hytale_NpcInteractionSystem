@@ -1,0 +1,26 @@
+Group #Quest {
+    LayoutMode: Right;
+    Anchor: (Width: 1920, Height: 1080);
+
+    Group {
+        LayoutMode: Top;
+        Anchor: (Height: 500);
+
+        Group {
+            LayoutMode: Top;
+            Anchor: (Right: 10, Top: 150);
+
+            Group #ObjectiveTitleGroup {
+                LayoutMode: Right;
+                Label #ObjectiveTitle {
+                    Style: (TextColor: #ffffff);
+                    Text: "Find the Supplies";
+                }
+            }
+            Group #Objectives {
+                LayoutMode: Right;
+
+            }
+        }
+    }
+}

@@ -1,0 +1,77 @@
+All choice types
+
+CONTINUE
+Continues the dialogue to the next VoiceLine defined by the property "next".
+
+QUEST_END
+Ends a questDefinition defined by the property "questDefinition".
+To reference a questDefinition outside the current NPC namespace, use "Namespace:QuestId".
+
+QUEST_BEGIN
+Starts a questDefinition defined by the property "questDefinition".
+To reference a questDefinition outside the current NPC namespace, use "Namespace:QuestId".
+
+END_DIALOGUE
+Ends the current dialogue and removes the player’s dialogue UI.
+This choice type does not require any additional properties.
+
+TRANSFER_DIALOGUE
+Transfers the dialogue to another dialogue defined by the property "dialogue".
+The first VoiceLine is determined by the target dialogue’s "start" property.
+To reference a dialogue outside the current NPC namespace, use "Namespace:DialogueId".
+
+
+
+All questDefinition objectiveDefinition types
+
+TALK_TO_NPC
+Complete the objectiveDefinition by talking to an NPC or NPC group defined by the property "npc".
+
+GO_TO_LOCATION
+Complete the objectiveDefinition by reaching a world location(xyz) defined by the property "location".
+The radius they need to be from the point is defined by the property "radius"
+
+COLLECT_ITEM
+Complete the objectiveDefinition by collecting an item defined by the property array "items".
+The required items is defined by the key of item id and value of the item amount.
+
+DELIVER_ITEM
+Complete the objectiveDefinition by delivering an item defined by the property array "items"
+The required items is defined by the key of item id and value of the item amount.
+
+KILL_ENTITY
+Complete the objectiveDefinition by killing an entity defined by the property array "entities"
+The required entities is defined by their id in the array.
+
+KILL_AMOUNT
+Complete the objectiveDefinition by killing a number of entities defined by the property array "entities".
+The required entities is defined by their id in the array and the amount by the value.
+
+INTERACT_OBJECT
+Complete the objectiveDefinition by interacting with a world object defined by the property "object".
+
+WAIT
+Complete the objectiveDefinition after a duration defined by the property "time".
+
+SURVIVE
+Complete the objectiveDefinition by surviving for a duration defined by the property "time".
+
+ESCORT
+Complete the objectiveDefinition by escorting an NPC defined by the property "npc"
+to a location defined by the property "location".
+
+FOLLOW
+Complete the objectiveDefinition by following an NPC defined by the property "npc"
+to a location defined by the property "location".
+
+DISCOVER_LOCATION
+Complete the objectiveDefinition by discovering a location defined by the property "location".
+
+ENTER_AREA
+Complete the objectiveDefinition by entering an area defined by the property "area".
+
+SEARCH_AREA
+Complete the objectiveDefinition by searching an area defined by the property "area".
+
+COMPLETE_PHASE
+Complete the objectiveDefinition when a questDefinition phaseDefinition defined by the property "phaseDefinition" is completed.

@@ -1,0 +1,4 @@
+Label #ObjectiveEntry {
+    Style: (TextColor: #ffffff, FontSize: 10);
+    Text: "Go to the woods and get 10 logs. (0/10)";
+}
