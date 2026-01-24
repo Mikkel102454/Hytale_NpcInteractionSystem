@@ -66,7 +66,7 @@ public class DialogueGui extends InteractiveCustomUIPage<DialogueGui.BindingData
 
             uiEventBuilder.addEventBinding(
                     CustomUIEventBindingType.Activating,
-                    "#Options[" + i + "]",
+                    selector,
                     EventData.of("Option", String.valueOf(i)),
                     false
             );

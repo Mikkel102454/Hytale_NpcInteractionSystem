@@ -1,0 +1,36 @@
+$C = "../../Common.ui";
+
+Group {
+    LayoutMode: Center;
+
+    $C.@DecoratedContainer {
+        Anchor: (Width: 420, Height: 680);
+        Padding: (Right: 20);
+
+        Group {
+            LayoutMode: Top;
+            Label {
+                Anchor: (Left: 10, Right: 10, Top: 10, Bottom: 8);
+                Padding: (Full: 0);
+
+                Style: (RenderBold: true, HorizontalAlignment: Center, RenderUppercase: true);
+                Text: "Title";
+            }
+
+            Group {
+                Anchor: (Right: 7, Height: 635);
+                LayoutMode: TopScrolling;
+                ScrollbarStyle: $C.@TranslucentScrollbarStyle;
+                Group #SectionEntries {
+                }
+            }
+        }
+    }
+
+    $C.@Container {
+        Anchor: (Width: 720, Height: 680);
+        Group #Quest {
+
+        }
+    }
+}

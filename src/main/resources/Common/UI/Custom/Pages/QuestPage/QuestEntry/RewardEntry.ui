@@ -1,0 +1,6 @@
+Group {
+    Label #RewardTitle{
+        Anchor: (Top: 5, Left: 20);
+        Padding: (Full: 0);
+    }
+}

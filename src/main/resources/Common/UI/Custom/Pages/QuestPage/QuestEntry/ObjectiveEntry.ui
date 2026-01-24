@@ -1,0 +1,10 @@
+Group {
+    LayoutMode: Top;
+
+        Label #ObjectiveTitle{
+        Anchor: (Top: 5, Left: 20);
+        Padding: (Full: 0);
+
+        Style: (FontSize: 15);
+    }
+}

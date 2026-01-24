@@ -9,6 +9,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.vector.Vector3d;
 import com.hypixel.hytale.math.vector.Vector3f;
 import com.hypixel.hytale.protocol.InteractionType;
+import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
@@ -37,6 +38,8 @@ import org.example.npc.Interaction.quest.QuestManager;
 import org.example.npc.Interaction.quest.core.quest.QuestQueue;
 import org.example.npc.Interaction.quest.loading.QuestLoader;
 import org.example.npc.NPCManager;
+import org.example.ui.QuestHud;
+import org.example.ui.QuestPage;
 
 import javax.annotation.Nonnull;
 import java.awt.*;
@@ -191,7 +194,7 @@ public class Main extends JavaPlugin {
         class PrintCommand extends AbstractPlayerCommand {
 
             PrintCommand() {
-                super("tick", "commands.npcInteractionSystem.print.desc");
+                super("test", "commands.npcInteractionSystem.print.desc");
             }
 
             @Override
@@ -200,6 +203,15 @@ public class Main extends JavaPlugin {
                                    @Nonnull Ref<EntityStore> ref,
                                    @Nonnull PlayerRef playerRef,
                                    @Nonnull World world) {
+                store.getComponent(ref, Player.getComponentType()).getPageManager().openCustomPage(ref,
+                        store,
+                        new QuestPage(
+                                playerRef,
+                                CustomPageLifetime.CanDismiss,
+                                QuestPage.BindingData.CODEC,
+                                store.getComponent(ref, UUIDComponent.getComponentType()).getUuid()
+                        )
+                );
             }
         }
     }

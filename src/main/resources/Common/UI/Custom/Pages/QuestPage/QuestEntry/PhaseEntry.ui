@@ -1,0 +1,47 @@
+Group {
+    LayoutMode: Top;
+    Anchor: (Left: 10);
+
+    Label #PhaseTitle{
+        Anchor: (Top: 5);
+        Padding: (Full: 0);
+
+        Style: (RenderBold: true, FontSize: 19);
+        Text: "Phase_2_Name";
+    }
+    Group #PhaseInfo{
+        LayoutMode: Top;
+
+        Group #ObjectiveParent {
+            LayoutMode: Top;
+
+            Label {
+                Anchor: (Top: 5, Left: 10);
+                Padding: (Full: 0);
+
+                Style: (FontSize: 17, RenderBold: true);
+                Text: "Objectives";
+            }
+
+            Group #Objectives{
+                LayoutMode: Top;
+
+            }
+        }
+        Group #RewardParent {
+            LayoutMode: Top;
+
+            Label {
+                Anchor: (Top: 5, Left: 10);
+                Padding: (Full: 0);
+
+                Style: (FontSize: 17, RenderBold: true);
+                Text: "Rewards";
+            }
+
+            Group #Rewards{
+
+            }
+        }
+    }
+}

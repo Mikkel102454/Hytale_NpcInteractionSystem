@@ -2,6 +2,8 @@ package org.example.npc.Interaction.quest.core.quest;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.bouncycastle.crypto.agreement.jpake.JPAKERound1Payload;
 import org.example.Main;
 import org.example.npc.Interaction.quest.QuestManager;
@@ -9,6 +11,7 @@ import org.example.npc.Interaction.quest.core.phase.PhaseDefinition;
 import org.example.npc.Interaction.quest.core.phase.PhaseProgress;
 import org.example.npc.Interaction.quest.core.reward.RewardDefinition;
 import org.example.npc.Interaction.quest.rewards.give_item.GiveItemDefinition;
+import org.example.util.PlayerUtils;
 
 import java.util.UUID;
 
@@ -21,6 +24,8 @@ public class QuestProgress {
 
     boolean started;
     boolean completed;
+
+    Ref<EntityStore> playerRef;
 
     UUID questUuid;
 
@@ -59,7 +64,7 @@ public class QuestProgress {
         for(RewardDefinition reward : rewards){
             GiveItemDefinition test = (GiveItemDefinition) reward;
             Main.LOGGER.atSevere().log("Give reward: " + test.getItems());
-            reward.reward(currentPhase.getPlayerRef());
+            reward.reward(PlayerUtils.getPlayerRef(uuid, playerRef));
         }
 
         loadNextPhase();

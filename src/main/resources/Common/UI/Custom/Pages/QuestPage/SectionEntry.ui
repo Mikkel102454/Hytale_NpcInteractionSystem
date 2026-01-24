@@ -1,0 +1,13 @@
+Group #SectionEntry{
+    LayoutMode: Top;
+
+    Label #SectionName {
+        Anchor: (Left: 20, Right: 10, Top: 10, Bottom: 3);
+        Padding: (Full: 0);
+        Style: (RenderBold: true, RenderUppercase: true);
+    }
+
+    Group #QuestEntries {
+        LayoutMode: Top;
+    }
+}

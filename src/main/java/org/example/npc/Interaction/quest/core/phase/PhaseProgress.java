@@ -20,6 +20,7 @@ import org.example.npc.Interaction.quest.core.quest.QuestProgress;
 import org.example.npc.Interaction.quest.core.quest.QuestQueue;
 import org.example.npc.Interaction.quest.registry.ObjectiveTypeRegistry;
 import org.example.ui.QuestHud;
+import org.example.util.PlayerUtils;
 
 import java.util.UUID;
 
@@ -31,9 +32,7 @@ public class PhaseProgress {
     ObjectiveProgress[] progresses;
     QuestProgress quest;
 
-    QuestHud questHud;
-
-    boolean completionQueued = false;
+    boolean completionQueued;
 
     public PhaseProgress(PhaseDefinition phase, UUID uuid, QuestProgress quest) {
         this.phase = phase;
@@ -65,13 +64,10 @@ public class PhaseProgress {
     }
 
     public void start(){
-        draw();
         tryCompletePhase();
     }
 
     private void tryCompletePhase() {
-        if (questHud == null) return;
-
         Main.LOGGER.atSevere().log("try checking");
         Main.LOGGER.atSevere().log(progresses.length + "");
 
@@ -85,8 +81,6 @@ public class PhaseProgress {
         Main.LOGGER.atSevere().log("completing");
 
         QuestQueue.defer(() -> {
-            erase();
-
             for (ObjectiveProgress progress : progresses) {
                 QuestManager.removeActiveObjective(uuid, progress);
             }
@@ -95,57 +89,8 @@ public class PhaseProgress {
         });
     }
 
-    public void progressUpdated(ObjectiveProgress objective){
-        if(questHud != null) drawUpdate(objective);
+    public void progressUpdated(){
         tryCompletePhase();
-    }
-
-    private void draw(){
-        // Is player online
-        if(getPlayerRef() == null) return;
-
-        PlayerRef ref = getPlayerRef().getStore().getComponent(getPlayerRef(), PlayerRef.getComponentType());
-        if(ref == null) return;
-
-        questHud = new QuestHud(
-                ref,
-                Message.translation(phase.description));
-
-        Player player = getPlayerRef().getStore().getComponent(getPlayerRef(), Player.getComponentType());
-        assert player != null;
-
-        player.getHudManager().setCustomHud(ref, questHud);
-
-        for(ObjectiveProgress objective : progresses){
-            questHud.addObjective(objective.toMessage());
-        }
-    }
-
-    public void erase(){
-        // Is player online
-        if(getPlayerRef() == null) return;
-
-        PlayerRef ref = getPlayerRef().getStore().getComponent(getPlayerRef(), PlayerRef.getComponentType());
-        if(ref == null) return;
-
-        Player player = getPlayerRef().getStore().getComponent(getPlayerRef(), Player.getComponentType());
-        assert player != null;
-
-        player.getHudManager().setCustomHud(ref, new CustomUIHud(ref) {
-            @Override
-            protected void build(@NonNullDecl UICommandBuilder uiCommandBuilder) {
-
-            }
-        });
-    }
-
-    private void drawUpdate(ObjectiveProgress objective){
-        for (int i = 0; i < progresses.length; i++) {
-            if (progresses[i] == objective) {
-                questHud.updateObjective(i, objective.toMessage());
-                return;
-            }
-        }
     }
 
     public JsonObject save(){
@@ -187,17 +132,6 @@ public class PhaseProgress {
         }
 
         start();
-    }
-
-    public Ref<EntityStore> getPlayerRef(){
-        if(playerRef == null || !playerRef.isValid()){
-            Universe universe = Universe.get();
-            PlayerRef player = universe.getPlayer(uuid);
-            if(player == null) return null;
-
-            playerRef = player.getReference();
-        };
-        return playerRef;
     }
 
     public PhaseDefinition getPhase() {

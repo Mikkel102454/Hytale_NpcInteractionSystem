@@ -178,7 +178,6 @@ public class QuestManager {
         }
     }
 
-
     public static void saveAllQuests(){
         quests = new JsonArray();
         for(Map.Entry<UUID, List<QuestProgress>> entry : activeQuests.entrySet()){
@@ -237,12 +236,31 @@ public class QuestManager {
 
         for (int i = 0; i < quests.size(); i++) {
             JsonObject obj = quests.get(i).getAsJsonObject();
-            if (obj.get("quest_uuid").getAsString().equals(questUuid.toString())) {
+            if (obj.get("quest").getAsJsonObject().get("quest_uuid").getAsString().equals(questUuid.toString())) {
                 quests.remove(i);
                 break;
             }
         }
 
         SaveFile.saveQuestFile(quests);
+    }
+
+    public static QuestProgress[] getPlayerQuests(UUID uuid){
+        List<QuestProgress> quests = activeQuests.get(uuid);
+
+        if(quests == null) return new QuestProgress[0];
+
+        return quests.toArray(new QuestProgress[0]);
+    }
+
+    public static QuestProgress getPlayerQuest(UUID uuid, UUID questUuid){
+        List<QuestProgress> quests = activeQuests.get(uuid);
+
+        if(quests == null) return null;
+
+        for(QuestProgress questProgress : quests){
+            if(questProgress.getQuestUuid().equals(questUuid)) return questProgress;
+        }
+        return null;
     }
 }

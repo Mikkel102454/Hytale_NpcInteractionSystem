@@ -1,6 +1,7 @@
 package org.example.npc.Interaction.quest.rewards.give_item;
 
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.transaction.ItemStackSlotTransaction;
@@ -33,8 +34,14 @@ public class GiveItemDefinition extends RewardDefinition {
 
         ListTransaction<ItemStackTransaction> addAllTx = player.getInventory()
                 .getCombinedBackpackStorageHotbar().addItemStacks(itemStacks);
+    }
 
-        ListTransaction<ItemStackSlotTransaction> orderedTx = player.getInventory()
-                .getCombinedBackpackStorageHotbar().addItemStacksOrdered(itemStacks);
+    @Override
+    public Message toMessage() {
+        String message = "";
+        for(Map.Entry<String, Integer> entry : items.entrySet()){
+            message += entry.getValue().toString() + "x " + entry.getKey();
+        }
+        return Message.translation(message);
     }
 }

@@ -64,7 +64,7 @@ public class CollectItemProgress extends ObjectiveProgress implements PlayerScop
         if(items > objective.getItemAmount()) items = objective.getItemAmount();
 
         setCompleted(items >= objective.getItemAmount());
-        phase.progressUpdated(this);
+        phase.progressUpdated();
     }
 
     @Override

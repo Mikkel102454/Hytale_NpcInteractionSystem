@@ -16,4 +16,5 @@ public abstract class RewardDefinition {
     }
 
     public abstract void reward(Ref<EntityStore> playerRef);
+    public abstract Message toMessage();
 }

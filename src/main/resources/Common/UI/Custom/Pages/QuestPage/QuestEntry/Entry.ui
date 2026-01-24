@@ -1,0 +1,65 @@
+$C = "../../../Common.ui";
+
+Group {
+    LayoutMode: Top;
+
+    Group {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@TranslucentScrollbarStyle;
+        Anchor: (Top: 40, Bottom: 5, Right: 7);
+
+        Label #QuestTitle{
+            Anchor: (Left: 10, Right: 10, Top: 10, Bottom: 10);
+            Padding: (Full: 0);
+
+            Style: (RenderBold: true, FontSize: 25, HorizontalAlignment: Center);
+            Text: "Build a house";
+        }
+
+        Label #QuestDescription{
+            Anchor: (Left: 20, Right: 20, Top: 20, Bottom: 20);
+            Padding: (Full: 0);
+
+            Text: "Lorem ipsum dolor sit amet consectetur adipiscing elit. Consectetur adipiscing
+elit quisque faucibus ex sapien vitae. Ex sapien vitae pellentesque sem placerat
+in id. Placerat in id cursus mi pretium tellus duis. Pretium tellus duis convallis
+tempus leo eu aenean.";
+        }
+
+        Group {
+            LayoutMode: Top;
+            Anchor: (Left: 20, Right: 10, Top: 10, Bottom: 10);
+
+            Label {
+                Anchor: (Top: 5);
+                Padding: (Full: 0);
+
+                Style: (RenderBold: true, FontSize: 25);
+                Text: "Rewards";
+            }
+
+            Group #Rewards {
+                Anchor: (Left: 10);
+                LayoutMode: Top;
+
+            }
+        }
+
+        Group {
+            LayoutMode: Top;
+            Anchor: (Left: 10, Right: 10, Top: 30, Bottom: 10);
+
+            Label {
+                Padding: (Full: 0);
+
+                Style: (RenderBold: true, FontSize: 22, HorizontalAlignment: Center, RenderUppercase: true);
+                Text:"Phases";
+            }
+
+            Group #Phases {
+                LayoutMode: Top;
+
+            }
+        }
+    }
+}

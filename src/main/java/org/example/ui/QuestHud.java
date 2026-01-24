@@ -34,7 +34,7 @@ public class QuestHud extends CustomUIHud {
 
     @Override
     protected void build(@NonNullDecl UICommandBuilder uiCommandBuilder) {
-        uiCommandBuilder.append("HUD/Quest/PhaseEntry.ui");
+        uiCommandBuilder.append("HUD/Quest/PhaseEntry.ui.ui");
         uiCommandBuilder.set("#ObjectiveTitle.Text", title);
     }
 
@@ -54,7 +54,7 @@ public class QuestHud extends CustomUIHud {
 
         uiCommandBuilder.append(
                 "#Objectives",
-                "HUD/Quest/ObjectiveEntry.ui"
+                "HUD/Quest/ObjectiveEntry.ui.ui"
         );
 
         String selector = "#Objectives[" + index + "]";
