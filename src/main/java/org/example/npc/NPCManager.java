@@ -1,19 +1,23 @@
 package org.example.npc;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.server.core.entity.UUIDComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.example.Main;
 import org.example.files.DialogueFile;
 import org.example.files.NpcFile;
 import org.example.files.QuestFile;
+import org.example.files.SaveFile;
 import org.example.npc.Interaction.dialogue.Dialogue;
 import org.example.npc.Interaction.quest.core.quest.QuestDefinition;
 import org.example.util.FileUtils;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class NPCManager {
     static Map<Npc, Map<Ref<EntityStore>, String>> npcList = new HashMap<>();
@@ -23,6 +27,54 @@ public class NPCManager {
     static QuestDefinition[] questDefinitions;
 
     public record NpcLookupResult(Npc npc, String uuid) {}
+
+    public static void load() {
+        JsonArray data = SaveFile.readNpcFile();
+
+        for(JsonElement element : data){
+            JsonObject object = element.getAsJsonObject();
+
+            String namespace = object.get("namespace").getAsString();
+            Npc npc = getNpcFromNamespace(namespace);
+
+            Map<Ref<EntityStore>, String> npcList = new HashMap<>();
+
+            for(JsonElement element1 : object.get("npcs").getAsJsonArray()) {
+                JsonObject npcObject = element.getAsJsonObject();
+                UUID uuid = UUID.fromString(npcObject.get("uuid").getAsString());
+                String id = npcObject.get("id").getAsString();
+
+                //TODO save npc and load them
+                //Universe.get().get
+
+                //npcList.put(uuid, id);
+            }
+            NPCManager.npcList.put(npc, npcList);
+        }
+    }
+    public static void save() {
+        JsonArray data = new JsonArray();
+
+        for(Map.Entry<Npc, Map<Ref<EntityStore>, String>> entry : npcList.entrySet()) {
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("namespace", entry.getKey().getNpcNamespace());
+
+            JsonArray npcs = new JsonArray();
+
+            for(Map.Entry<Ref<EntityStore>, String> entry2 : entry.getValue().entrySet()) {
+                JsonObject jsonObject2 = new JsonObject();
+                jsonObject2.addProperty("uuid", entry2.getKey().getStore().getComponent(entry2.getKey(), UUIDComponent.getComponentType()).getUuid().toString());
+
+                jsonObject2.addProperty("id", entry2.getValue());
+
+                npcs.add(jsonObject2);
+            }
+            jsonObject.add("npcs", npcs);
+            data.add(jsonObject);
+        }
+
+        SaveFile.saveNpcFile(data);
+    }
 
     public static boolean addNpc(Ref<EntityStore> entityRef, String namespace, String uuid) {
         Npc npc = getNpcFromNamespace(namespace);

@@ -48,4 +48,43 @@ public class SaveFile {
             throw new RuntimeException("Failed to read quest file", e);
         }
     }
+
+    public static void saveNpcFile(JsonArray jsonArray){
+        String path = FileUtils.DATA_DIRECTORY_PATH;
+
+        File dir = new File(path);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+
+        try {
+            try (Writer writer = new FileWriter(dir.toPath().resolve("npc.json").toFile())) {
+                Gson gson = new GsonBuilder().setPrettyPrinting().create();
+                gson.toJson(jsonArray, writer);
+            }
+        } catch (Exception e){
+            throw new RuntimeException(e.getMessage());
+        }
+    }
+    public static JsonArray readNpcFile() {
+        String path = FileUtils.DATA_DIRECTORY_PATH;
+
+        File dir = new File(path);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+
+        try (Reader reader = new FileReader(dir.toPath().resolve("npc.json").toFile())) {
+            Gson gson = new GsonBuilder().create();
+            JsonElement element = gson.fromJson(reader, JsonElement.class);
+
+            if (element == null || !element.isJsonArray()) {
+                return new JsonArray();
+            }
+
+            return element.getAsJsonArray();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to read npc file", e);
+        }
+    }
 }
